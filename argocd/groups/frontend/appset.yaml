@@ -1,0 +1,42 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: frontend-apps
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  generators:
+    - git:
+        repoURL: https://github.com/sadoha/argocd-helm-apps-poc.git
+        revision: main
+        files:
+          - path: argocd/groups/frontend/apps/*/*.yaml
+  template:
+    metadata:
+      name: '{{.env}}-frontend-{{.app}}'
+    spec:
+      project: frontend
+      source:
+        repoURL: '{{.repoURL}}'
+        path: '{{.chartPath}}'
+        targetRevision: '{{.targetRevision}}'
+        helm:
+          releaseName: '{{.app}}'
+          valueFiles:
+            - 'environments/{{.env}}/values.yaml'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{.env}}-frontend-app'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ApplyOutOfSyncOnly=true

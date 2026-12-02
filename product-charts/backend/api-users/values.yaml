@@ -1,0 +1,17 @@
+---
+environment: dev
+replicaCount: 1
+
+image:
+  repository: nginx/nginx-unprivileged
+  tag: 1.30.8-alpine
+
+port: 8080
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    cpu: 100m
+    memory: 64Mi

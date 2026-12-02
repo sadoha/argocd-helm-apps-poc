@@ -1,0 +1,14 @@
+.DS_Store
+.idea/
+.vscode/
+*.local.yaml
+.env
+.env.*
+*.pem
+*.key
+*.age
+secrets.yaml
+secrets.*.yaml
+*.tfstate
+*.tfstate.*
+*.tfplan

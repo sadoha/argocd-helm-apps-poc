@@ -1,0 +1,5 @@
+app: api-users
+env: test
+repoURL: https://github.com/sadoha/argocd-helm-apps-poc.git
+chartPath: product-charts/backend/api-users
+targetRevision: "v0.1.0"

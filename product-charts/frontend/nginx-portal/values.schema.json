@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["environment", "replicaCount", "image", "port", "resources", "auth"],
+  "properties": {
+    "environment": { "type": "string", "enum": ["dev", "test", "prod"] },
+    "replicaCount": { "type": "integer", "minimum": 1 },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "tag"],
+      "properties": {
+        "repository": { "type": "string", "minLength": 1 },
+        "tag": { "type": "string", "minLength": 1, "not": { "enum": ["latest"] } }
+      }
+    },
+    "port": { "type": "integer", "minimum": 1024, "maximum": 65535 },
+    "resources": { "type": "object", "required": ["requests", "limits"] },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["htpasswd"],
+      "properties": {
+        "htpasswd": { "type": "string", "pattern": "^[^:]+:\\$2[aby]\\$" }
+      }
+    }
+  }
+}

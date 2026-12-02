@@ -1,0 +1,39 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: bootstrap-groups
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  generators:
+    - git:
+        repoURL: https://github.com/sadoha/argocd-helm-apps-poc.git
+        revision: main
+        directories:
+          - path: argocd/groups/*
+  template:
+    metadata:
+      name: 'bootstrap-{{.path.basename}}'
+      annotations:
+        argocd.argoproj.io/manifest-generate-paths: '/{{.path.path}}/project.yaml;/{{.path.path}}/appset.yaml'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/sadoha/argocd-helm-apps-poc.git
+        targetRevision: main
+        path: '{{.path.path}}'
+        directory:
+          include: '{project.yaml,appset.yaml}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: argocd
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - ApplyOutOfSyncOnly=true
