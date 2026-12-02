@@ -1,0 +1,16 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: test-frontend
+  namespace: argocd
+spec:
+  description: Group frontend in test
+  sourceRepos:
+    - https://github.com/sadoha/argocd-helm-apps-poc.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: test-frontend-app
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

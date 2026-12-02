@@ -1,179 +1,244 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="818" viewBox="0 0 1000 818" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="Argo CD object hierarchy with repository paths: bootstrap ApplicationSet, group ApplicationSets and projects, workload Applications, external chart source, namespaces">
-<rect width="1000" height="818" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="812" viewBox="0 0 1060 812" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="Argo CD object hierarchy with repository paths: bootstrap ApplicationSet, per environment one ApplicationSet, one project per group and values files, one Application per service rendering the chart of the service, namespaces">
+<rect width="1060" height="812" fill="#ffffff"/>
 <defs>
 <linearGradient id="g-appset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f3ff"/><stop offset="1" stop-color="#bcd8f8"/></linearGradient>
 <linearGradient id="g-app" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f8ec"/><stop offset="1" stop-color="#bfe4c7"/></linearGradient>
 <linearGradient id="g-project" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3e2"/><stop offset="1" stop-color="#fad9a8"/></linearGradient>
+<linearGradient id="g-values" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3eefc"/><stop offset="1" stop-color="#d9c9f5"/></linearGradient>
 <linearGradient id="g-src" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6faf8"/><stop offset="1" stop-color="#bdeee9"/></linearGradient>
 <linearGradient id="g-ns" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fa"/><stop offset="1" stop-color="#dde2e8"/></linearGradient>
 <filter id="shadow" x="-10%" y="-20%" width="125%" height="150%"><feDropShadow dx="1.5" dy="3" stdDeviation="2.2" flood-color="#1f2933" flood-opacity="0.26"/></filter>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M1 1.5 L9 5 L1 8.5" fill="none" stroke="#2d3748" stroke-width="1.4"/></marker>
 </defs>
-<rect x="0" y="10" width="1000" height="222" fill="#f6f9fd" stroke="#e4e7eb" stroke-width="1"/>
+<rect x="0" y="10" width="1060" height="222" fill="#f6f9fd" stroke="#e4e7eb" stroke-width="1"/>
 <text transform="translate(24 121.0) rotate(-90)" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#7b8794"><tspan x="0" y="-4">LEVEL 1</tspan><tspan x="0" y="11" font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#334e68">argocd/bootstrap/</tspan></text>
-<rect x="0" y="232" width="1000" height="152" fill="#f7fbf8" stroke="#e4e7eb" stroke-width="1"/>
-<text transform="translate(24 308.0) rotate(-90)" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#7b8794"><tspan x="0" y="-4">LEVEL 2</tspan><tspan x="0" y="11" font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#334e68">argocd/groups/&lt;group&gt;/</tspan></text>
-<rect x="0" y="384" width="1000" height="232" fill="#fffaf2" stroke="#e4e7eb" stroke-width="1"/>
-<text transform="translate(24 500.0) rotate(-90)" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#7b8794"><tspan x="0" y="-4">LEVEL 3</tspan><tspan x="0" y="11" font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#334e68">argocd/groups/&lt;group&gt;/apps/</tspan></text>
-<rect x="0" y="616" width="1000" height="112" fill="#f7f8fa" stroke="#e4e7eb" stroke-width="1"/>
-<text transform="translate(24 672.0) rotate(-90)" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#7b8794">CLUSTER</text>
-<rect x="330.0" y="30" width="380" height="74" rx="10" fill="url(#g-appset)" stroke="#3b7dd8" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M340.0 33.5 H700.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="520" y="54.2" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="#3b7dd8"><tspan>APPLICATIONSET</tspan></text>
-<text x="520" y="71.2" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933"><tspan>bootstrap-groups</tspan></text>
-<text x="520" y="86.7" text-anchor="middle" font-size="10.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">argocd/bootstrap/bootstrap-groups.yaml</tspan></text>
-<text x="532" y="124" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">creates one Application per folder in <tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-style="normal">argocd/groups/</tspan></text>
-<path d="M520 104 V132 H235 V158" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
-<rect x="85.0" y="158" width="300" height="58" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M95.0 161.5 H375.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="235" y="173.8" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="#3f9d55"><tspan>APPLICATION</tspan></text>
-<text x="235" y="190.9" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933"><tspan>bootstrap-frontend</tspan></text>
-<text x="235" y="206.9" text-anchor="middle" font-size="11" fill="#3e4c59"><tspan>delivers </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">project.yaml</tspan><tspan> + </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">appset.yaml</tspan></text>
-<path d="M520 104 V132 H805 V158" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
-<rect x="655.0" y="158" width="300" height="58" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M665.0 161.5 H945.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="805" y="173.8" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="#3f9d55"><tspan>APPLICATION</tspan></text>
-<text x="805" y="190.9" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933"><tspan>bootstrap-backend</tspan></text>
-<text x="805" y="206.9" text-anchor="middle" font-size="11" fill="#3e4c59"><tspan>delivers </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">project.yaml</tspan><tspan> + </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">appset.yaml</tspan></text>
-<path d="M235 216 V240 H150.0 V274" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
-<path d="M235 240 H320.0 V274" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
-<text x="243" y="234" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">installs</text>
-<path d="M805 216 V240 H720.0 V274" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
-<path d="M805 240 H890.0 V274" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
-<text x="813" y="234" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">installs</text>
-<rect x="62.0" y="244" width="346" height="358" rx="14" fill="none" stroke="#a0aec0" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="235" y="261" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#52606d">argocd/groups/frontend/</text>
-<rect x="70.0" y="274" width="160" height="78" rx="10" fill="url(#g-project)" stroke="#d98a1e" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M80.0 277.5 H220.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="150.0" y="292.5" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="#d98a1e"><tspan>APPPROJECT</tspan></text>
-<text x="150.0" y="309.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933"><tspan>frontend</tspan></text>
-<text x="150.0" y="325.0" text-anchor="middle" font-size="10.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">project.yaml</tspan></text>
-<text x="150.0" y="340.3" text-anchor="middle" font-size="11" fill="#3e4c59"><tspan>allowed repos + ns</tspan></text>
-<rect x="240.0" y="274" width="160" height="78" rx="10" fill="url(#g-appset)" stroke="#3b7dd8" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M250.0 277.5 H390.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="320.0" y="292.5" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="#3b7dd8"><tspan>APPLICATIONSET</tspan></text>
-<text x="320.0" y="309.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933"><tspan>frontend-apps</tspan></text>
-<text x="320.0" y="325.0" text-anchor="middle" font-size="10.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">appset.yaml</tspan></text>
-<text x="320.0" y="340.3" text-anchor="middle" font-size="11" fill="#3e4c59"><tspan>1 file = 1 Application</tspan></text>
-<rect x="70.0" y="394" width="330" height="160" rx="12" fill="#f3fbf5" stroke="#3f9d55" stroke-width="1.2" stroke-dasharray="5 3"/>
-<text x="82.0" y="413" font-size="10.5" font-weight="700" fill="#2f7d44"><tspan letter-spacing="1">6 APPLICATIONS · </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">apps/&lt;app&gt;/&lt;env&gt;.yaml</tspan></text>
-<rect x="73.0" y="424" width="104" height="42" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M83.0 427.5 H167.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="125.0" y="442.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933"><tspan>nginx-portal</tspan></text>
-<text x="125.0" y="456.9" text-anchor="middle" font-size="10" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">dev.yaml</tspan></text>
-<rect x="183.0" y="424" width="104" height="42" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M193.0 427.5 H277.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="235.0" y="442.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933"><tspan>nginx-portal</tspan></text>
-<text x="235.0" y="456.9" text-anchor="middle" font-size="10" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">test.yaml</tspan></text>
-<rect x="293.0" y="424" width="104" height="42" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M303.0 427.5 H387.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="345.0" y="442.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933"><tspan>nginx-portal</tspan></text>
-<text x="345.0" y="456.9" text-anchor="middle" font-size="10" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">prod.yaml</tspan></text>
-<rect x="73.0" y="474" width="104" height="42" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M83.0 477.5 H167.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="125.0" y="492.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933"><tspan>nginx-docs</tspan></text>
-<text x="125.0" y="506.9" text-anchor="middle" font-size="10" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">dev.yaml</tspan></text>
-<rect x="183.0" y="474" width="104" height="42" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M193.0 477.5 H277.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="235.0" y="492.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933"><tspan>nginx-docs</tspan></text>
-<text x="235.0" y="506.9" text-anchor="middle" font-size="10" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">test.yaml</tspan></text>
-<rect x="293.0" y="474" width="104" height="42" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M303.0 477.5 H387.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="345.0" y="492.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933"><tspan>nginx-docs</tspan></text>
-<text x="345.0" y="506.9" text-anchor="middle" font-size="10" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">prod.yaml</tspan></text>
-<text x="235" y="544" text-anchor="middle" font-size="10.5" font-style="italic" fill="#52606d">name = {env}-frontend-{app}</text>
-<path d="M320.0 352 V394" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
-<text x="328.0" y="372" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">creates</text>
-<path d="M150.0 394 V352" fill="none" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="158.0" y="372" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">belong to</text>
-<rect x="632.0" y="244" width="346" height="358" rx="14" fill="none" stroke="#a0aec0" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="805" y="261" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#52606d">argocd/groups/backend/</text>
-<rect x="640.0" y="274" width="160" height="78" rx="10" fill="url(#g-project)" stroke="#d98a1e" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M650.0 277.5 H790.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="720.0" y="292.5" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="#d98a1e"><tspan>APPPROJECT</tspan></text>
-<text x="720.0" y="309.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933"><tspan>backend</tspan></text>
-<text x="720.0" y="325.0" text-anchor="middle" font-size="10.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">project.yaml</tspan></text>
-<text x="720.0" y="340.3" text-anchor="middle" font-size="11" fill="#3e4c59"><tspan>allowed repos + ns</tspan></text>
-<rect x="810.0" y="274" width="160" height="78" rx="10" fill="url(#g-appset)" stroke="#3b7dd8" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M820.0 277.5 H960.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="890.0" y="292.5" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="#3b7dd8"><tspan>APPLICATIONSET</tspan></text>
-<text x="890.0" y="309.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933"><tspan>backend-apps</tspan></text>
-<text x="890.0" y="325.0" text-anchor="middle" font-size="10.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">appset.yaml</tspan></text>
-<text x="890.0" y="340.3" text-anchor="middle" font-size="11" fill="#3e4c59"><tspan>1 file = 1 Application</tspan></text>
-<rect x="640.0" y="394" width="330" height="160" rx="12" fill="#f3fbf5" stroke="#3f9d55" stroke-width="1.2" stroke-dasharray="5 3"/>
-<text x="652.0" y="413" font-size="10.5" font-weight="700" fill="#2f7d44"><tspan letter-spacing="1">6 APPLICATIONS · </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">apps/&lt;app&gt;/&lt;env&gt;.yaml</tspan></text>
-<rect x="643.0" y="424" width="104" height="42" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M653.0 427.5 H737.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="695.0" y="442.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933"><tspan>api-orders</tspan></text>
-<text x="695.0" y="456.9" text-anchor="middle" font-size="10" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">dev.yaml</tspan></text>
-<rect x="753.0" y="424" width="104" height="42" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M763.0 427.5 H847.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="805.0" y="442.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933"><tspan>api-orders</tspan></text>
-<text x="805.0" y="456.9" text-anchor="middle" font-size="10" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">test.yaml</tspan></text>
-<rect x="863.0" y="424" width="104" height="42" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M873.0 427.5 H957.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="915.0" y="442.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933"><tspan>api-orders</tspan></text>
-<text x="915.0" y="456.9" text-anchor="middle" font-size="10" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">prod.yaml</tspan></text>
-<rect x="643.0" y="474" width="104" height="42" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M653.0 477.5 H737.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="695.0" y="492.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933"><tspan>api-users</tspan></text>
-<text x="695.0" y="506.9" text-anchor="middle" font-size="10" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">dev.yaml</tspan></text>
-<rect x="753.0" y="474" width="104" height="42" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M763.0 477.5 H847.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="805.0" y="492.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933"><tspan>api-users</tspan></text>
-<text x="805.0" y="506.9" text-anchor="middle" font-size="10" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">test.yaml</tspan></text>
-<rect x="863.0" y="474" width="104" height="42" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M873.0 477.5 H957.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="915.0" y="492.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933"><tspan>api-users</tspan></text>
-<text x="915.0" y="506.9" text-anchor="middle" font-size="10" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">prod.yaml</tspan></text>
-<text x="805" y="544" text-anchor="middle" font-size="10.5" font-style="italic" fill="#52606d">name = {env}-backend-{app}</text>
-<path d="M890.0 352 V394" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
-<text x="898.0" y="372" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">creates</text>
-<path d="M720.0 394 V352" fill="none" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="728.0" y="372" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">belong to</text>
-<rect x="445.0" y="456" width="150" height="78" rx="10" fill="url(#g-src)" stroke="#1f9d94" stroke-width="1.4" filter="url(#shadow)"/>
-<path d="M455.0 459.5 H585.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
-<text x="520" y="476.2" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="#1f9d94"><tspan>EXTERNAL SOURCE</tspan></text>
-<text x="520" y="492.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2933"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">product-charts/</tspan></text>
-<text x="520" y="506.9" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>Helm charts in Git</tspan></text>
-<text x="520" y="520.8" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>pinned by tag</tspan></text>
-<path d="M400.0 495 H445" fill="none" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<path d="M640.0 495 H595" fill="none" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="422.5" y="489" text-anchor="middle" font-size="11.5" font-style="italic" fill="#52606d">pulls</text>
-<text x="617.5" y="489" text-anchor="middle" font-size="11.5" font-style="italic" fill="#52606d">pulls</text>
-<path d="M235 554 V648" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
-<text x="243" y="608" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">deploy to</text>
-<rect x="70.0" y="648" width="330" height="62" rx="10" fill="url(#g-ns)" stroke="#7b8794" stroke-width="1.4" filter="url(#shadow)"/>
-<text x="82.0" y="665" font-size="9.5" font-weight="700" letter-spacing="1" fill="#52606d">NAMESPACES</text>
-<rect x="78.0" y="674" width="100" height="26" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
-<text x="128.0" y="691" text-anchor="middle" font-size="10" fill="#1f2933">dev-frontend-app</text>
-<rect x="186.0" y="674" width="100" height="26" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
-<text x="236.0" y="691" text-anchor="middle" font-size="10" fill="#1f2933">test-frontend-app</text>
-<rect x="294.0" y="674" width="100" height="26" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
-<text x="344.0" y="691" text-anchor="middle" font-size="10" fill="#1f2933">prod-frontend-app</text>
-<path d="M805 554 V648" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
-<text x="813" y="608" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">deploy to</text>
-<rect x="640.0" y="648" width="330" height="62" rx="10" fill="url(#g-ns)" stroke="#7b8794" stroke-width="1.4" filter="url(#shadow)"/>
-<text x="652.0" y="665" font-size="9.5" font-weight="700" letter-spacing="1" fill="#52606d">NAMESPACES</text>
-<rect x="648.0" y="674" width="100" height="26" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
-<text x="698.0" y="691" text-anchor="middle" font-size="10" fill="#1f2933">dev-backend-app</text>
-<rect x="756.0" y="674" width="100" height="26" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
-<text x="806.0" y="691" text-anchor="middle" font-size="10" fill="#1f2933">test-backend-app</text>
-<rect x="864.0" y="674" width="100" height="26" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
-<text x="914.0" y="691" text-anchor="middle" font-size="10" fill="#1f2933">prod-backend-app</text>
-<rect x="60" y="745" width="26" height="15" rx="5" fill="url(#g-appset)" stroke="#3b7dd8" stroke-width="1.2"/>
-<text x="94" y="757" font-size="11.5" fill="#3e4c59">ApplicationSet</text>
-<rect x="220" y="745" width="26" height="15" rx="5" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.2"/>
-<text x="254" y="757" font-size="11.5" fill="#3e4c59">Application</text>
-<rect x="380" y="745" width="26" height="15" rx="5" fill="url(#g-project)" stroke="#d98a1e" stroke-width="1.2"/>
-<text x="414" y="757" font-size="11.5" fill="#3e4c59">AppProject</text>
-<rect x="540" y="745" width="26" height="15" rx="5" fill="url(#g-ns)" stroke="#7b8794" stroke-width="1.2"/>
-<text x="574" y="757" font-size="11.5" fill="#3e4c59">Namespace</text>
-<rect x="700" y="745" width="26" height="15" rx="5" fill="url(#g-src)" stroke="#1f9d94" stroke-width="1.2"/>
-<text x="734" y="757" font-size="11.5" fill="#3e4c59">External source</text>
-<path d="M60 781 H98" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
-<text x="108" y="785" font-size="11.5" fill="#3e4c59">solid arrow: creates / deploys</text>
-<path d="M330 781 H368" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="378" y="785" font-size="11.5" fill="#3e4c59">dashed arrow: belongs to / pulls from</text>
-<text x="640" y="785" font-size="11.5" fill="#3e4c59"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" fill="#334e68">monospace</tspan> = path in this repository</text>
+<rect x="0" y="232" width="1060" height="148" fill="#f7fbf8" stroke="#e4e7eb" stroke-width="1"/>
+<text transform="translate(24 306.0) rotate(-90)" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#7b8794"><tspan x="0" y="-4">LEVEL 2</tspan><tspan x="0" y="11" font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#334e68">argocd/environments/</tspan></text>
+<rect x="0" y="380" width="1060" height="160" fill="#fffaf2" stroke="#e4e7eb" stroke-width="1"/>
+<text transform="translate(24 460.0) rotate(-90)" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#7b8794">LEVEL 3</text>
+<rect x="0" y="540" width="1060" height="90" fill="#f3fbfa" stroke="#e4e7eb" stroke-width="1"/>
+<text transform="translate(24 585.0) rotate(-90)" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#7b8794">SOURCE</text>
+<rect x="0" y="630" width="1060" height="100" fill="#f7f8fa" stroke="#e4e7eb" stroke-width="1"/>
+<text transform="translate(24 680.0) rotate(-90)" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#7b8794">CLUSTER</text>
+<rect x="354.0" y="30" width="380" height="74" rx="10" fill="url(#g-appset)" stroke="#3b7dd8" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M364.0 33.5 H724.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="544" y="54.2" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="#3b7dd8"><tspan>APPLICATIONSET</tspan></text>
+<text x="544" y="71.2" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933"><tspan>bootstrap-environments</tspan></text>
+<text x="544" y="86.7" text-anchor="middle" font-size="10.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">argocd/bootstrap/bootstrap-environments.yaml</tspan></text>
+<text x="556" y="124" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">creates one Application per folder in <tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-style="normal">argocd/environments/</tspan></text>
+<path d="M544 104 V132 H216 V158" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="66.0" y="158" width="300" height="58" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M76.0 161.5 H356.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="216" y="173.8" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="#3f9d55"><tspan>APPLICATION</tspan></text>
+<text x="216" y="190.9" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933"><tspan>bootstrap-dev</tspan></text>
+<text x="216" y="206.9" text-anchor="middle" font-size="11" fill="#3e4c59"><tspan>delivers </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">project.yaml</tspan><tspan> + </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">appset.yaml</tspan></text>
+<path d="M544 104 V132 H544 V158" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="394.0" y="158" width="300" height="58" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M404.0 161.5 H684.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="544" y="173.8" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="#3f9d55"><tspan>APPLICATION</tspan></text>
+<text x="544" y="190.9" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933"><tspan>bootstrap-test</tspan></text>
+<text x="544" y="206.9" text-anchor="middle" font-size="11" fill="#3e4c59"><tspan>delivers </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">project.yaml</tspan><tspan> + </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">appset.yaml</tspan></text>
+<path d="M544 104 V132 H872 V158" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="722.0" y="158" width="300" height="58" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M732.0 161.5 H1012.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="872" y="173.8" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="#3f9d55"><tspan>APPLICATION</tspan></text>
+<text x="872" y="190.9" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933"><tspan>bootstrap-prod</tspan></text>
+<text x="872" y="206.9" text-anchor="middle" font-size="11" fill="#3e4c59"><tspan>delivers </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">project.yaml</tspan><tspan> + </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">appset.yaml</tspan></text>
+<path d="M216 216 V240 H113.0 V274" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M216 240 H216.0 V274" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="224" y="229" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">installs</text>
+<rect x="56.0" y="244" width="320" height="124" rx="14" fill="none" stroke="#a0aec0" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="366.0" y="261" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" fill="#52606d">argocd/environments/dev/</text>
+<rect x="64.0" y="274" width="98" height="78" rx="10" fill="url(#g-project)" stroke="#d98a1e" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M74.0 277.5 H152.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="113.0" y="294.9" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1" fill="#d98a1e"><tspan>APPPROJECT</tspan></text>
+<text x="113.0" y="309.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>2 projects</tspan></text>
+<text x="113.0" y="323.3" text-anchor="middle" font-size="9.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">*/project.yaml</tspan></text>
+<text x="113.0" y="337.1" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>1 per group</tspan></text>
+<rect x="167.0" y="274" width="98" height="78" rx="10" fill="url(#g-appset)" stroke="#3b7dd8" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M177.0 277.5 H255.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="216.0" y="294.9" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1" fill="#3b7dd8"><tspan>APPLICATIONSET</tspan></text>
+<text x="216.0" y="309.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>dev-apps</tspan></text>
+<text x="216.0" y="323.3" text-anchor="middle" font-size="9.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">appset.yaml</tspan></text>
+<text x="216.0" y="337.1" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>1 App each</tspan></text>
+<rect x="270.0" y="274" width="98" height="78" rx="10" fill="url(#g-values)" stroke="#7c4dbc" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M280.0 277.5 H358.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="319.0" y="294.9" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1" fill="#7c4dbc"><tspan>VALUES FILE</tspan></text>
+<text x="319.0" y="309.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>4 services</tspan></text>
+<text x="319.0" y="323.3" text-anchor="middle" font-size="9.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">values.yaml</tspan></text>
+<text x="319.0" y="337.1" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>1 file each</tspan></text>
+<rect x="64.0" y="392" width="304" height="128" rx="12" fill="#f3fbf5" stroke="#3f9d55" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="76.0" y="411" font-size="10.5" font-weight="700" fill="#2f7d44"><tspan letter-spacing="1">4 APPLICATIONS · </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0">dev-&lt;group&gt;-&lt;service&gt;</tspan></text>
+<text x="216.0" y="511" text-anchor="middle" font-size="10.5" font-style="italic" fill="#52606d">independent, no order between them</text>
+<rect x="74.0" y="419" width="138" height="34" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M84.0 422.5 H202.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="143.0" y="433.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>api-users</tspan></text>
+<text x="143.0" y="447.5" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>project dev-backend</tspan></text>
+<rect x="220.0" y="419" width="138" height="34" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M230.0 422.5 H348.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="289.0" y="433.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>api-orders</tspan></text>
+<text x="289.0" y="447.5" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>project dev-backend</tspan></text>
+<rect x="74.0" y="459" width="138" height="34" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M84.0 462.5 H202.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="143.0" y="473.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>nginx-docs</tspan></text>
+<text x="143.0" y="487.5" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>project dev-frontend</tspan></text>
+<rect x="220.0" y="459" width="138" height="34" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M230.0 462.5 H348.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="289.0" y="473.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>nginx-portal</tspan></text>
+<text x="289.0" y="487.5" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>project dev-frontend</tspan></text>
+<path d="M216.0 352 V392" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="224.0" y="378" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">creates</text>
+<path d="M113.0 392 V352" fill="none" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="121.0" y="378" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">belong to</text>
+<path d="M319.0 392 V352" fill="none" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="327.0" y="378" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">read</text>
+<path d="M216 520 V552" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="224" y="539" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">renders</text>
+<path d="M216 616 V646" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="224" y="638" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">deploys to</text>
+<rect x="64.0" y="646" width="304" height="62" rx="10" fill="url(#g-ns)" stroke="#7b8794" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="76.0" y="663" font-size="9.5" font-weight="700" letter-spacing="1" fill="#52606d">NAMESPACES</text>
+<rect x="74.0" y="672" width="138" height="26" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<text x="143.0" y="689" text-anchor="middle" font-size="10" fill="#1f2933">dev-backend-app</text>
+<rect x="220.0" y="672" width="138" height="26" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<text x="289.0" y="689" text-anchor="middle" font-size="10" fill="#1f2933">dev-frontend-app</text>
+<path d="M544 216 V240 H441.0 V274" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M544 240 H544.0 V274" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="552" y="229" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">installs</text>
+<rect x="384.0" y="244" width="320" height="124" rx="14" fill="none" stroke="#a0aec0" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="694.0" y="261" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" fill="#52606d">argocd/environments/test/</text>
+<rect x="392.0" y="274" width="98" height="78" rx="10" fill="url(#g-project)" stroke="#d98a1e" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M402.0 277.5 H480.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="441.0" y="294.9" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1" fill="#d98a1e"><tspan>APPPROJECT</tspan></text>
+<text x="441.0" y="309.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>2 projects</tspan></text>
+<text x="441.0" y="323.3" text-anchor="middle" font-size="9.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">*/project.yaml</tspan></text>
+<text x="441.0" y="337.1" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>1 per group</tspan></text>
+<rect x="495.0" y="274" width="98" height="78" rx="10" fill="url(#g-appset)" stroke="#3b7dd8" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M505.0 277.5 H583.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="544.0" y="294.9" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1" fill="#3b7dd8"><tspan>APPLICATIONSET</tspan></text>
+<text x="544.0" y="309.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>test-apps</tspan></text>
+<text x="544.0" y="323.3" text-anchor="middle" font-size="9.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">appset.yaml</tspan></text>
+<text x="544.0" y="337.1" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>1 App each</tspan></text>
+<rect x="598.0" y="274" width="98" height="78" rx="10" fill="url(#g-values)" stroke="#7c4dbc" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M608.0 277.5 H686.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="647.0" y="294.9" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1" fill="#7c4dbc"><tspan>VALUES FILE</tspan></text>
+<text x="647.0" y="309.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>4 services</tspan></text>
+<text x="647.0" y="323.3" text-anchor="middle" font-size="9.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">values.yaml</tspan></text>
+<text x="647.0" y="337.1" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>1 file each</tspan></text>
+<rect x="392.0" y="392" width="304" height="128" rx="12" fill="#f3fbf5" stroke="#3f9d55" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="404.0" y="411" font-size="10.5" font-weight="700" fill="#2f7d44"><tspan letter-spacing="1">4 APPLICATIONS · </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0">test-&lt;group&gt;-&lt;service&gt;</tspan></text>
+<text x="544.0" y="511" text-anchor="middle" font-size="10.5" font-style="italic" fill="#52606d">independent, no order between them</text>
+<rect x="402.0" y="419" width="138" height="34" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M412.0 422.5 H530.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="471.0" y="433.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>api-users</tspan></text>
+<text x="471.0" y="447.5" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>project test-backend</tspan></text>
+<rect x="548.0" y="419" width="138" height="34" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M558.0 422.5 H676.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="617.0" y="433.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>api-orders</tspan></text>
+<text x="617.0" y="447.5" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>project test-backend</tspan></text>
+<rect x="402.0" y="459" width="138" height="34" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M412.0 462.5 H530.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="471.0" y="473.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>nginx-docs</tspan></text>
+<text x="471.0" y="487.5" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>project test-frontend</tspan></text>
+<rect x="548.0" y="459" width="138" height="34" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M558.0 462.5 H676.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="617.0" y="473.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>nginx-portal</tspan></text>
+<text x="617.0" y="487.5" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>project test-frontend</tspan></text>
+<path d="M544.0 352 V392" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="552.0" y="378" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">creates</text>
+<path d="M441.0 392 V352" fill="none" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="449.0" y="378" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">belong to</text>
+<path d="M647.0 392 V352" fill="none" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="655.0" y="378" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">read</text>
+<path d="M544 520 V552" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="552" y="539" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">renders</text>
+<path d="M544 616 V646" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="552" y="638" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">deploys to</text>
+<rect x="392.0" y="646" width="304" height="62" rx="10" fill="url(#g-ns)" stroke="#7b8794" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="404.0" y="663" font-size="9.5" font-weight="700" letter-spacing="1" fill="#52606d">NAMESPACES</text>
+<rect x="402.0" y="672" width="138" height="26" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<text x="471.0" y="689" text-anchor="middle" font-size="10" fill="#1f2933">test-backend-app</text>
+<rect x="548.0" y="672" width="138" height="26" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<text x="617.0" y="689" text-anchor="middle" font-size="10" fill="#1f2933">test-frontend-app</text>
+<path d="M872 216 V240 H769.0 V274" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M872 240 H872.0 V274" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="880" y="229" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">installs</text>
+<rect x="712.0" y="244" width="320" height="124" rx="14" fill="none" stroke="#a0aec0" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="1022.0" y="261" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" fill="#52606d">argocd/environments/prod/</text>
+<rect x="720.0" y="274" width="98" height="78" rx="10" fill="url(#g-project)" stroke="#d98a1e" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M730.0 277.5 H808.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="769.0" y="294.9" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1" fill="#d98a1e"><tspan>APPPROJECT</tspan></text>
+<text x="769.0" y="309.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>2 projects</tspan></text>
+<text x="769.0" y="323.3" text-anchor="middle" font-size="9.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">*/project.yaml</tspan></text>
+<text x="769.0" y="337.1" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>1 per group</tspan></text>
+<rect x="823.0" y="274" width="98" height="78" rx="10" fill="url(#g-appset)" stroke="#3b7dd8" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M833.0 277.5 H911.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="872.0" y="294.9" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1" fill="#3b7dd8"><tspan>APPLICATIONSET</tspan></text>
+<text x="872.0" y="309.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>prod-apps</tspan></text>
+<text x="872.0" y="323.3" text-anchor="middle" font-size="9.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">appset.yaml</tspan></text>
+<text x="872.0" y="337.1" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>1 App each</tspan></text>
+<rect x="926.0" y="274" width="98" height="78" rx="10" fill="url(#g-values)" stroke="#7c4dbc" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M936.0 277.5 H1014.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="975.0" y="294.9" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1" fill="#7c4dbc"><tspan>VALUES FILE</tspan></text>
+<text x="975.0" y="309.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>4 services</tspan></text>
+<text x="975.0" y="323.3" text-anchor="middle" font-size="9.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">values.yaml</tspan></text>
+<text x="975.0" y="337.1" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>1 file each</tspan></text>
+<rect x="720.0" y="392" width="304" height="128" rx="12" fill="#f3fbf5" stroke="#3f9d55" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="732.0" y="411" font-size="10.5" font-weight="700" fill="#2f7d44"><tspan letter-spacing="1">4 APPLICATIONS · </tspan><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0">prod-&lt;group&gt;-&lt;service&gt;</tspan></text>
+<text x="872.0" y="511" text-anchor="middle" font-size="10.5" font-style="italic" fill="#52606d">independent, no order between them</text>
+<rect x="730.0" y="419" width="138" height="34" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M740.0 422.5 H858.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="799.0" y="433.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>api-users</tspan></text>
+<text x="799.0" y="447.5" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>project prod-backend</tspan></text>
+<rect x="876.0" y="419" width="138" height="34" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M886.0 422.5 H1004.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="945.0" y="433.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>api-orders</tspan></text>
+<text x="945.0" y="447.5" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>project prod-backend</tspan></text>
+<rect x="730.0" y="459" width="138" height="34" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M740.0 462.5 H858.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="799.0" y="473.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>nginx-docs</tspan></text>
+<text x="799.0" y="487.5" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>project prod-frontend</tspan></text>
+<rect x="876.0" y="459" width="138" height="34" rx="10" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M886.0 462.5 H1004.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="945.0" y="473.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2933"><tspan>nginx-portal</tspan></text>
+<text x="945.0" y="487.5" text-anchor="middle" font-size="10" fill="#3e4c59"><tspan>project prod-frontend</tspan></text>
+<path d="M872.0 352 V392" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="880.0" y="378" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">creates</text>
+<path d="M769.0 392 V352" fill="none" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="777.0" y="378" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">belong to</text>
+<path d="M975.0 392 V352" fill="none" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="983.0" y="378" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">read</text>
+<path d="M872 520 V552" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="880" y="539" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">renders</text>
+<path d="M872 616 V646" fill="none" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="880" y="638" text-anchor="start" font-size="11.5" font-style="italic" fill="#52606d">deploys to</text>
+<rect x="720.0" y="646" width="304" height="62" rx="10" fill="url(#g-ns)" stroke="#7b8794" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="732.0" y="663" font-size="9.5" font-weight="700" letter-spacing="1" fill="#52606d">NAMESPACES</text>
+<rect x="730.0" y="672" width="138" height="26" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<text x="799.0" y="689" text-anchor="middle" font-size="10" fill="#1f2933">prod-backend-app</text>
+<rect x="876.0" y="672" width="138" height="26" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<text x="945.0" y="689" text-anchor="middle" font-size="10" fill="#1f2933">prod-frontend-app</text>
+<rect x="64.0" y="552" width="960" height="64" rx="10" fill="url(#g-src)" stroke="#1f9d94" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M74.0 555.5 H1014.0" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+<text x="544" y="565.0" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1" fill="#1f9d94"><tspan>EXTERNAL SOURCE</tspan></text>
+<text x="544" y="580.9" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2933"><tspan>4 charts, one per service</tspan></text>
+<text x="544" y="595.0" text-anchor="middle" font-size="9.5" fill="#334e68"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">product-charts/&lt;group&gt;/&lt;service&gt;/</tspan></text>
+<text x="544" y="609.3" text-anchor="middle" font-size="10.5" fill="#3e4c59"><tspan>ConfigMap and Secret (sync-wave -1), Deployment (sync-wave 0), Service; read at the ref of the service</tspan></text>
+<rect x="60" y="751" width="26" height="15" rx="5" fill="url(#g-appset)" stroke="#3b7dd8" stroke-width="1.2"/>
+<text x="94" y="763" font-size="11.5" fill="#3e4c59">ApplicationSet</text>
+<rect x="210" y="751" width="26" height="15" rx="5" fill="url(#g-app)" stroke="#3f9d55" stroke-width="1.2"/>
+<text x="244" y="763" font-size="11.5" fill="#3e4c59">Application</text>
+<rect x="360" y="751" width="26" height="15" rx="5" fill="url(#g-project)" stroke="#d98a1e" stroke-width="1.2"/>
+<text x="394" y="763" font-size="11.5" fill="#3e4c59">AppProject</text>
+<rect x="510" y="751" width="26" height="15" rx="5" fill="url(#g-values)" stroke="#7c4dbc" stroke-width="1.2"/>
+<text x="544" y="763" font-size="11.5" fill="#3e4c59">Values file</text>
+<rect x="660" y="751" width="26" height="15" rx="5" fill="url(#g-ns)" stroke="#7b8794" stroke-width="1.2"/>
+<text x="694" y="763" font-size="11.5" fill="#3e4c59">Namespace</text>
+<rect x="810" y="751" width="26" height="15" rx="5" fill="url(#g-src)" stroke="#1f9d94" stroke-width="1.2"/>
+<text x="844" y="763" font-size="11.5" fill="#3e4c59">External source</text>
+<path d="M60 787 H98" stroke="#2d3748" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="108" y="791" font-size="11.5" fill="#3e4c59">solid arrow: creates / renders / deploys</text>
+<path d="M390 787 H428" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="438" y="791" font-size="11.5" fill="#3e4c59">dashed arrow: belongs to / read</text>
+<text x="752" y="791" font-size="11.5" fill="#3e4c59"><tspan font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" fill="#334e68">monospace</tspan> = path in this repository</text>
 </svg>

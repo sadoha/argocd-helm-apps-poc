@@ -1,0 +1,41 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: bootstrap-environments
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  generators:
+    - git:
+        repoURL: https://github.com/sadoha/argocd-helm-apps-poc.git
+        revision: main
+        directories:
+          - path: argocd/environments/*
+  template:
+    metadata:
+      name: 'bootstrap-{{.path.basename}}'
+      annotations:
+        argocd.argoproj.io/manifest-generate-paths: '/{{.path.path}}/appset.yaml;/{{.path.path}}/*/project.yaml'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/sadoha/argocd-helm-apps-poc.git
+        targetRevision: main
+        path: '{{.path.path}}'
+        directory:
+          recurse: true
+          # Paths relative to the environment folder: not the values.yaml files
+          include: '{appset.yaml,*/project.yaml}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: argocd
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - ApplyOutOfSyncOnly=true

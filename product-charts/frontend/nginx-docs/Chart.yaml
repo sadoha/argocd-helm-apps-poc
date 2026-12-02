@@ -1,7 +1,6 @@
 ---
 apiVersion: v2
 name: nginx-docs
-description: Minimal Nginx docs portal with Basic Auth (PoC)
+description: "nginx-docs (frontend): nginx service with Basic Auth"
 type: application
 version: 0.1.0
-appVersion: "1.30.8"

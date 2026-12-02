@@ -1,5 +1,11 @@
 ---
-environment: dev
+# Defaults of api-orders. Per-environment values:
+#   argocd/environments/<env>/backend/api-orders/values.yaml
+#
+# Required, no default:
+#   environment  dev | test | prod (set by the ApplicationSet)
+#   version      service version (values.yaml of the environment)
+#
 replicaCount: 1
 
 image:

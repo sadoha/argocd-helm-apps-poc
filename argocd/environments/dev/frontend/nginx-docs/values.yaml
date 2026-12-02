@@ -1,0 +1,7 @@
+---
+# Input of the nginx-docs chart in this environment, read at the release ref.
+version: 0.1.0
+replicaCount: 1
+auth:
+  # Demo credentials only
+  htpasswd: 'demo:$2y$10$lY0lM/voBQlOxJ5KboHUnell52uO3JYIP17sy2wCX.91xiFixBVa2'

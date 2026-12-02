@@ -1,0 +1,16 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: dev-frontend
+  namespace: argocd
+spec:
+  description: Group frontend in dev
+  sourceRepos:
+    - https://github.com/sadoha/argocd-helm-apps-poc.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: dev-frontend-app
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

@@ -1,0 +1,16 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: prod-backend
+  namespace: argocd
+spec:
+  description: Group backend in prod
+  sourceRepos:
+    - https://github.com/sadoha/argocd-helm-apps-poc.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: prod-backend-app
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

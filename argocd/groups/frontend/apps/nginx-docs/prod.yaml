@@ -1,5 +1,0 @@
-app: nginx-docs
-env: prod
-repoURL: https://github.com/sadoha/argocd-helm-apps-poc.git
-chartPath: product-charts/frontend/nginx-docs
-targetRevision: "v0.1.0"

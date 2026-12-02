@@ -1,5 +1,11 @@
 ---
-environment: dev
+# Defaults of nginx-docs. Per-environment values:
+#   argocd/environments/<env>/frontend/nginx-docs/values.yaml
+#
+# Required, no default:
+#   environment  dev | test | prod (set by the ApplicationSet)
+#   version      service version (values.yaml of the environment)
+# Optional: auth.htpasswd enables Basic Auth on / (bcrypt hash).
 replicaCount: 1
 
 image:
@@ -15,7 +21,3 @@ resources:
   limits:
     cpu: 100m
     memory: 64Mi
-
-auth:
-  # Demo credentials only
-  htpasswd: 'demo:$2y$10$lY0lM/voBQlOxJ5KboHUnell52uO3JYIP17sy2wCX.91xiFixBVa2'

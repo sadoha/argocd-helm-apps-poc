@@ -1,7 +1,6 @@
 ---
 apiVersion: v2
 name: api-orders
-description: Minimal Nginx JSON service (PoC)
+description: "api-orders (backend): nginx service"
 type: application
 version: 0.1.0
-appVersion: "1.30.8"

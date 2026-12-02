@@ -1,19 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Release.Name }}
+  name: {{ .Chart.Name }}
   labels:
-    {{- include "poc.labels" . | nindent 4 }}
+    {{- include "product.labels" . | nindent 4 }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
 spec:
   replicas: {{ .Values.replicaCount }}
   revisionHistoryLimit: 1
   selector:
     matchLabels:
-      {{- include "poc.selectorLabels" . | nindent 6 }}
+      {{- include "product.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       labels:
-        {{- include "poc.selectorLabels" . | nindent 8 }}
+        {{- include "product.selectorLabels" . | nindent 8 }}
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
         checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
@@ -52,8 +54,8 @@ spec:
               subPath: default.conf
               readOnly: true
             - name: nginx-conf
-              mountPath: /usr/share/nginx/html/index.txt
-              subPath: index.txt
+              mountPath: /usr/share/nginx/html/index.json
+              subPath: index.json
               readOnly: true
             - name: basic-auth
               mountPath: /etc/nginx/auth
@@ -63,9 +65,9 @@ spec:
       volumes:
         - name: nginx-conf
           configMap:
-            name: {{ .Release.Name }}-nginx-conf
+            name: {{ .Chart.Name }}-nginx-conf
         - name: basic-auth
           secret:
-            secretName: {{ .Release.Name }}-basic-auth
+            secretName: {{ .Chart.Name }}-basic-auth
         - name: tmp
           emptyDir: {}

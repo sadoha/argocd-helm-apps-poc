@@ -1,0 +1,4 @@
+---
+# Input of the api-orders chart in this environment, read at the release ref.
+version: 0.1.0
+replicaCount: 1

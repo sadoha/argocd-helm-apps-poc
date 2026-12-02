@@ -1,7 +1,9 @@
 # argocd-helm-apps-poc
 
-Argo CD PoC: Bootstrap `ApplicationSet` -> group `AppProject` + `ApplicationSet` -> 12 workload `Application`s
-that render Helm charts from an external source pinned by Git tag (`product-charts/` simulates it).
+Argo CD PoC: one Helm chart per service (`product-charts/<group>/<service>`). Each environment in
+`argocd/environments/<env>/` has an `ApplicationSet` and, per group, an `AppProject` and one `values.yaml` per service
+in `<group>/<service>/` (version and overrides). Bootstrap `ApplicationSet` -> environment `ApplicationSet` -> 1
+`Application` per service (12 in total). Sync waves exist only inside the charts (ConfigMap and Secret before Deployment).
 Proposal: [docs/TECHNICAL_SPECIFICATION.md](docs/TECHNICAL_SPECIFICATION.md).
 
 ![Architecture](docs/architecture.svg)
@@ -24,16 +26,16 @@ kubectl config get-contexts "$CTX"
      --kube-context "$CTX" --namespace argocd --create-namespace -f argocd-install/values.yaml
    ```
 
-2. Merge `poc/group-appsets` into `main` and tag the release the descriptors point to:
+2. Merge `poc/group-appsets` into `main` and tag the release the environments point to:
 
    ```bash
    git fetch origin main && git tag v0.1.0 origin/main && git push origin v0.1.0
    ```
 
-3. Bootstrap (expected: 2 `bootstrap-*` and 12 workload `Application`s, all `Synced` / `Healthy`):
+3. Bootstrap (expected: 3 `bootstrap-*` and 12 `<env>-<group>-<service>` `Application`s, all `Synced` / `Healthy`):
 
    ```bash
-   kubectl --context "$CTX" apply -f argocd/bootstrap/bootstrap-groups.yaml
+   kubectl --context "$CTX" apply -f argocd/bootstrap/bootstrap-environments.yaml
    kubectl --context "$CTX" -n argocd get applications
    ```
 
@@ -50,21 +52,33 @@ Argo CD UI: `kubectl --context "$CTX" -n argocd port-forward svc/argocd-server 8
 
 ## Rollback
 
-Workloads stay in the cluster by design, so the last step removes them.
+Deleting an `ApplicationSet` keeps its `Application`s and `Application`s keep the workloads, so the last step removes them.
 
 ```bash
-kubectl --context "$CTX" -n argocd delete applicationset bootstrap-groups
-# wait until no bootstrap-* Applications are left, then:
-kubectl --context "$CTX" -n argocd delete applicationset frontend-apps backend-apps
-# wait until no workload Applications are left, then:
-kubectl --context "$CTX" -n argocd delete appproject frontend backend
+kubectl --context "$CTX" -n argocd delete applicationset bootstrap-environments
+kubectl --context "$CTX" -n argocd delete application bootstrap-{dev,test,prod}
+kubectl --context "$CTX" -n argocd delete applicationset dev-apps test-apps prod-apps
+kubectl --context "$CTX" -n argocd delete application {dev,test,prod}-{backend-api-users,backend-api-orders,frontend-nginx-docs,frontend-nginx-portal}
+kubectl --context "$CTX" -n argocd delete appproject {dev,test,prod}-{backend,frontend}
 kubectl --context "$CTX" delete namespace {dev,test,prod}-{frontend,backend}-app
 ```
 
 ## Notes
 
-- Descriptor: `argocd/groups/<group>/apps/<app>/<env>.yaml` (`app`, `env`, `repoURL`, `chartPath`, `targetRevision`).
-- Promote one environment: set `targetRevision` to a new tag only in that `<env>.yaml`. Never move or delete a published tag.
+- Service input: `argocd/environments/<env>/<group>/<service>/values.yaml` (`version` and overrides of the chart defaults). The chart is `product-charts/<group>/<service>`; `environment` comes from the `ApplicationSet`.
+- Promote one service in one environment: set its `targetRevision` in `argocd/environments/<env>/appset.yaml` to a new ref. The chart and the values file are read at that ref. Never move or delete a published tag.
+- Sync waves: `-1` on ConfigMap and Secret, `0` on Deployment, set only in the chart templates. They order resources inside one `Application`; services do not wait for each other.
 - Basic Auth demo credentials (`nginx-portal`, `nginx-docs`): `demo` / `poc-demo-password`.
-- Checks: `helm lint --strict product-charts/<group>/<chart>` and
-  `helm template <chart> product-charts/<group>/<chart> -f product-charts/<group>/<chart>/environments/<env>/values.yaml | kubeconform -strict -summary -`
+- Checks:
+
+  ```bash
+  E=dev
+  for c in product-charts/*/*/; do
+    s=$(basename "$c"); g=$(basename "$(dirname "$c")"); v=argocd/environments/$E/$g/$s/values.yaml
+    helm lint --strict "$c" --set environment=$E -f "$v"
+    helm template "$s" "$c" --set environment=$E -f "$v" | kubeconform -strict -summary -
+  done
+  kubeconform -strict -summary -schema-location default \
+    -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+    argocd/bootstrap/*.yaml argocd/environments/*/appset.yaml argocd/environments/*/*/project.yaml
+  ```

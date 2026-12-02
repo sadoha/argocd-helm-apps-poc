@@ -1,0 +1,52 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: test-apps
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  generators:
+    - list:
+        elements:
+          - group: backend
+            service: api-users
+            targetRevision: refs/tags/v0.1.0
+          - group: backend
+            service: api-orders
+            targetRevision: refs/tags/v0.1.0
+          - group: frontend
+            service: nginx-docs
+            targetRevision: refs/tags/v0.1.0
+          - group: frontend
+            service: nginx-portal
+            targetRevision: refs/tags/v0.1.0
+  template:
+    metadata:
+      name: 'test-{{.group}}-{{.service}}'
+    spec:
+      project: 'test-{{.group}}'
+      source:
+        repoURL: https://github.com/sadoha/argocd-helm-apps-poc.git
+        targetRevision: '{{.targetRevision}}'
+        path: 'product-charts/{{.group}}/{{.service}}'
+        helm:
+          releaseName: '{{.service}}'
+          valueFiles:
+            - '/argocd/environments/test/{{.group}}/{{.service}}/values.yaml'
+          parameters:
+            - name: environment
+              value: test
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'test-{{.group}}-app'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ApplyOutOfSyncOnly=true
